@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clubs Ambassadeurs SOSVE FMSF</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      height: 400vh;
+      overflow-x: hidden;
+      background: #0a0a0a;
+      transition: background 0.8s ease;
+    }
+
+    h1 {
+      position: fixed;
+      top: 20px;
+      width: 100%;
+      text-align: center;
+      color: white;
+      z-index: 10;
+      letter-spacing: 2px;
+    }
+
+    /* ===== Scroll Hint ===== */
+    .scroll-hint {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(255,255,255,0.85);
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      z-index: 9;
+      pointer-events: none;
+      animation: float 2s ease-in-out infinite;
+      transition: opacity 0.5s ease;
+    }
+
+    .scroll-hint.left {
+      left: 20px;
+      text-align: left;
+    }
+
+    .scroll-hint.right {
+      right: 20px;
+      text-align: right;
+    }
+
+    @keyframes float {
+      0%   { transform: translateY(-50%) translateY(0); }
+      50%  { transform: translateY(-50%) translateY(-10px); }
+      100% { transform: translateY(-50%) translateY(0); }
+    }
+
+    .hide-hint {
+      opacity: 0;
+    }
+
+    /* ===== Scene ===== */
+    .scene {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+    }
+
+    .card {
+      width: 320px;
+      height: 320px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      border-radius: 25px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      transition: transform 0.6s ease, opacity 0.6s ease;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+    }
+
+    .card img {
+      width: 120px;
+      margin-bottom: 20px;
+      transform: translateZ(60px);
+    }
+
+    .card a {
+      color: white;
+      text-decoration: none;
+      font-size: 22px;
+      letter-spacing: 1px;
+      transform: translateZ(40px);
+    }
+
+    /* ===== Platform Themes ===== */
+    body.facebook {
+      background: linear-gradient(135deg, #1877f2, #0f4ecb);
+    }
+
+    body.instagram {
+      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+    }
+
+    body.tiktok {
+      background: linear-gradient(135deg, #000000, #1f1f1f);
+    }
+  </style>
+</head>
+
+<body class="facebook">
+
+  <h1>Clubs Ambassadeurs SOSVE FMSF</h1>
+
+  <div class="scroll-hint left">Scroll<br>to see more</div>
+  <div class="scroll-hint right">Scroll<br>to see more</div>
+
+  <div class="scene">
+    <div class="card" id="card">
+      <img id="logo" src="facebook.png" alt="Platform Logo" />
+      <a id="link" href="#" target="_blank">Facebook</a>
+    </div>
+  </div>
+
+  <script>
+    const card = document.getElementById('card');
+    const logo = document.getElementById('logo');
+    const link = document.getElementById('link');
+    const body = document.body;
+    const hints = document.querySelectorAll('.scroll-hint');
+
+    const platforms = [
+      {
+        name: 'Facebook',
+        class: 'facebook',
+        logo: 'facebook.png',
+        url: 'https://www.facebook.com/profile.php?id=61571462841465&rdid=xbCeGwOtNsXT7sme&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1B8mYzQZTC%2F#'
+      },
+      {
+        name: 'Instagram',
+        class: 'instagram',
+        logo: 'instagram.png',
+        url: 'https://www.instagram.com/club_ambassadeurs_vesos_fmsf?igsh=cTU4OHRmNGhmNjZj'
+      },
+      {
+        name: 'TikTok',
+        class: 'tiktok',
+        logo: 'tiktok.png',
+        url: 'https://www.tiktok.com/@club.ambassadeur.sos.fms?_r=1&_t=ZS-93hOTFpLP3B'
+      }
+    ];
+
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      const sectionHeight = window.innerHeight;
+
+      const index = Math.min(
+        platforms.length - 1,
+        Math.floor(scrollY / sectionHeight)
+      );
+
+      const progress = (scrollY % sectionHeight) / sectionHeight;
+
+      const rotateY = progress * 60 - 30;
+      const translateZ = 100 - progress * 100;
+
+      card.style.transform = `rotateY(${rotateY}deg) translateZ(${translateZ}px)`;
+      card.style.opacity = 1 - Math.abs(progress - 0.5);
+
+      body.className = platforms[index].class;
+      logo.src = platforms[index].logo;
+      link.textContent = platforms[index].name;
+      link.href = platforms[index].url;
+
+      // Hide scroll hint after scroll starts
+      if (scrollY > 20) {
+        hints.forEach(h => h.classList.add('hide-hint'));
+      }
+    });
+  </script>
+
+</body>
+</html>
